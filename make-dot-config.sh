@@ -53,8 +53,36 @@ sed -i 's/unset LDFLAGS/unset LDFLAGS\n export KCFLAGS="-mcpu=cortex-a76.cortex-
 
 
 #make defconfig
-cat ../../config > .config
-  ./scripts/kconfig/merge_config.sh -m .config /home/builder/my-add.txt
+cat ../../config > config
+sed -i '/_AC97_/d' config
+sed -i '/CONFIG_WLAN_VENDOR_SILABS/d' config
+sed -i '/^CONFIG_INFINIBAND/d' config
+sed -i '/^CONFIG_SND_SOC_FSL_/d' config
+sed -i '/^CONFIG_SND_HDA/d' config
+sed -i '/^CONFIG_SND_SOC_IMX_AUDMUX/d' config
+sed -i '/^CONFIG_DRM_LONTIUM_LT8912B/d' config
+sed -i '/^CONFIG_DRM_LONTIUM_LT9611/d' config
+sed -i '/^CONFIG_DRM_LONTIUM_LT9611UXC/d' config
+sed -i '/^CONFIG_DRM_TOSHIBA_TC358767/d' config
+sed -i '/^CONFIG_DRM_TI_TFP410/d' config
+# dont delete CONFIG_DRM_TI_SN65DSI86
+#sed -i '/^CONFIG_DRM_TI_SN65DSI86/d' config
+sed -i '/^CONFIG_DRM_I2C_ADV7511/d' config
+sed -i '/^CONFIG_DRM_BOCHS/d' config
+sed -i '/^CONFIG_DRM_CIRRUS_QEMU/d' config
+sed -i '/^CONFIG_DRM_LIMA/d' config
+
+sed -i '/^CONFIG_BROADCOM_PHY/d' config
+sed -i '/^CONFIG_BCM54140_PHY/d' config
+sed -i '/^CONFIG_BCM7XXX_PHY/d' config
+sed -i '/^CONFIG_BCM87XX_PHY/d' config
+sed -i '/^CONFIG_MICROCHIP_PHY/d' config
+
+
+sed -i '/^CONFIG_VIRTIO_/d' config
+sed -i '/^CONFIG_DEBUG_KERNEL/d' config
+
+  ./scripts/kconfig/merge_config.sh -m config /home/builder/my-add.txt
   ./scripts/config --set-val DEBUG_INFO_NONE y
   ./scripts/config --disable DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT
   ./scripts/config --disable DEBUG_INFO_DWARF4
