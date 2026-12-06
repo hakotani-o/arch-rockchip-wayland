@@ -102,10 +102,10 @@ MAKEFLAGS="-j$(nproc)" makepkg -s 2>&1|tee ~/arch-build-log.txt
 
 EOF
 # === 一般ユーザーでの実行ここまで ===
-rm *chromebook*
+rm /home/builder/kernel-org/core/linux-aarch64/linux-aarch64-rockchip-[0-9]*-rockchip-chromebook-[0-9]*-aarch64.pkg.tar*
 # 出来上がったパッケージをコンテナのルート「/」に配置
-cp /home/builder/kernel-org/core/linux-aarch64/linux-aarch64-rockchip-[0-9]*-aarch64.pkg.tar.* /
-cp /home/builder/kernel-org/core/linux-aarch64/linux-aarch64-rockchip-[0-9]*-headers-[0-9]*-aarch64.pkg.tar.* /
+cp /home/builder/kernel-org/core/linux-aarch64/linux-aarch64-rockchip-[0-9]*-rockchip-[0-9]*-aarch64.pkg.tar.* /
+cp /home/builder/kernel-org/core/linux-aarch64/linux-aarch64-rockchip-[0-9]*-rockchip-[0-9]*-headers-[0-9]*-aarch64.pkg.tar.* /
 
 # ビルドログを root 権限で / に退避（base_kernel.sh が回収できるようにする）
 cp /home/builder/*.txt / 2>/dev/null || true
