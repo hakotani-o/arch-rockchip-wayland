@@ -156,7 +156,8 @@ systemctl enable systemd-timesyncd
 
 # User & Sudoers設定（タイポの修正とwheel自動有効化）
 # Arch Linuxでは標準で /etc/sudoers の wheel グループコメントアウトを解除します
-arch-chroot ${mount_point}/writable/ /bin/bash -c "useradd -m -G wheel,users,video setupadmin"
+arch-chroot ${mount_point}/writable/ /bin/bash -c "useradd -m -s /bin/bash setupadmin"
+arch-chroot ${mount_point}/writable/ /bin/bash -c "useradd -aG wheel,users,video,render setupadmin"
 sed -i 's/# %wheel ALL=(ALL:ALL) NOPASSWD: ALL/wheel ALL=(ALL:ALL) NOPASSWD: ALL/' ${mount_point}/writable/etc/sudoers
 sed -i 's/# %wheel ALL=(ALL:ALL) ALL/wheel ALL=(ALL:ALL) ALL/' ${mount_point}/writable/etc/sudoers
 echo 'setupadmin ALL=(ALL) NOPASSWD: ALL' >> ${mount_point}/writable/etc/sudoers.d/setupadmin
