@@ -189,6 +189,14 @@ mkdir -p ./mnt/etc
 cat << 'EOF_CHROME' > ./mnt/etc/chromium-flags.conf
 --enable-features=AcceleratedVideoDecoder,V4l2VideoDecoder
 --disable-features=UseChromeOSDirectVideoDecoder
+--ozone-platform-hint=auto
+--enable-gpu-rasterization
+--enable-zero-copy
+--ignore-gpu-blocklist
+--show-component-extension-options
+--no-default-browser-check
+--disable-pings
+--media-router=0
 EOF_CHROME
 
 
