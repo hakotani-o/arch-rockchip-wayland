@@ -17,7 +17,7 @@ sudo pacman -S --noconfirm --root ./mnt \
     pipewire-pulse alsa-utils zenity cloud-guest-utils \
     e2fsprogs gvfs udisks2 clapper mpv vulkan-tools mesa-docs \
     mkinitcpio linux-firmware util-linux \
-    xorg-xwayland
+    xorg-xwayland python-secretstorage
 
 sudo pacman -S --noconfirm --root ./mnt \
     mesa gnome-shell gnome-control-center gnome-console nautilus \
