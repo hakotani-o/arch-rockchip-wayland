@@ -2,6 +2,8 @@
 set -eE
 set -x
 
+echo "KERNEL BUILD START"
+
 kernel=$(uname -a|awk '{ print $2 }')
 
 if [ $kernel != "archlinux" ]; then
@@ -40,6 +42,8 @@ sudo systemd-nspawn -D ./base_camp --resolv-conf=replace-host /rockchip-kernel.s
 cp base_camp/linux-aarch64-rockchip-*.pkg.tar.* .
 cp base_camp/arch-build-log.txt .
 cp base_camp/Config-chg .
+
+echo "KERNEL BUILD END"
 
 if [ $mem_size -gt 13 ]; then
         sudo umount base_camp
