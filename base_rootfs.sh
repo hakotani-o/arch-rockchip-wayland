@@ -26,7 +26,8 @@ fi
 sudo pacstrap ./base_camp base sudo arch-install-scripts archlinux-keyring
 sudo cp pacstrap.sh ai-wayland.sh firstboot-growroot.sh ./base_camp
 sudo cp -a etc keyrings ./base_camp
-sudo cp linux-aarch64-*-aarch64.pkg.tar.xz  u-boot-menu-4.2.4.tar.gz ./base_camp
+sudo cp linux-aarch64-*-aarch64.pkg.tar.xz  u-boot-menu-4.2.4.tar.gz env.tar.gz ./base_camp
+
 sudo systemd-nspawn -D ./base_camp --resolv-conf=replace-host --as-pid2 /pacstrap.sh
 cp base_camp/Arch-linux.rootfs.tar.gz .
 cp base_camp/kernel_version .
