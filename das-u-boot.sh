@@ -19,22 +19,16 @@ if [ "$IS_ARCH" -eq 0 ]; then
     sudo apt-get update && sudo apt-get -y install build-essential gcc-aarch64-linux-gnu bison \
     debootstrap flex libssl-dev bc rsync kmod cpio xz-utils fakeroot parted \
     udev dosfstools uuid-runtime device-tree-compiler python3 \
-    python-is-python3 fdisk debhelper python3-pyelftools python3-setuptools \
-    python3-pkg-resources swig libfdt-dev libpython3-dev gawk \
+    python-is-python3 fdisk debhelper python3-pyelftools \
+    swig libfdt-dev libpython3-dev gawk \
     git ncurses-dev libelf-dev libgnutls28-dev libdw-dev curl
 else
     # Arch Linux 系
-    sudo pacman -S --noconfirm --needed base-devel uboot-tools dtc bc gcc flex bison git wget curl python swig python-pyelftools python-pkgconfig python-pip
+    sudo pacman -S --noconfirm --needed base-devel uboot-tools dtc bc gcc flex bison git wget curl python swig python-pyelftools python-pkgconfig python-pip python-setuptools
 fi
 
 rm -rf arm64
 mkdir arm64
-
-mem_size=$(free --giga | grep Mem | awk '{print $2}')
-if [ "$mem_size" -gt 2 ]; then
-    # OpenSSLとU-Bootを同時にビルドするため、tmpfsを2Gに拡張
-    sudo mount -t tmpfs -o size=2G tmpfs arm64
-fi
 
 # エラー終了時にも確実にアンマウント・後片付けするためのトラップ設定
 cleanup() {
@@ -47,6 +41,26 @@ cleanup() {
 trap cleanup EXIT
 
 cd arm64
+
+# ---------------------------------------------------------
+# 0. Arch Linux 用 Python 仮想環境 (venv) の構築
+# ---------------------------------------------------------
+if [ "$IS_ARCH" -eq 1 ]; then
+    echo "Setting up Python venv for Arch Linux..."
+    python -m venv venv
+    source "$(pwd)/venv/bin/activate"
+    pip install --upgrade pip
+    pip install "setuptools<82" pyelftools pylibfdt
+else
+    echo "Setting up Python venv for Debian..."
+    sudo apt-get update
+    sudo apt-get install -y python3-venv python3-dev libfdt-dev
+    python3 -m venv venv
+    source "$(pwd)/venv/bin/activate"
+    pip install --upgrade pip
+    pip install "setuptools<82" pyelftools pylibfdt
+fi
+
 
 # ---------------------------------------------------------
 # 1. OpenSSL 3.6.5 のローカルビルド（システムのOpenSSLが4.x系の場合のみ自動実行）
@@ -94,7 +108,7 @@ echo ""
 # ---------------------------------------------------------
 # 3. U-Boot のクローンとビルド
 # ---------------------------------------------------------
-git clone --depth 1 https://gitlab.com/u-boot/u-boot.git -b v2026.04
+git clone --depth 1 https://gitlab.com/u-boot/u-boot.git -b v2025.07
 cd u-boot
 
 if [ ! -f "configs/$1" ]; then
@@ -105,13 +119,8 @@ fi
 echo 'CONFIG_SYS_SOC="rk3588"' >> "configs/$1"
 sed -i 's/#ifndef CONFIG_XPL_BUILD/#ifndef CONFIG_XPL_BUILD\n\n #define BOOT_TARGETS    "nvme scsi mmc"\n\n/' include/configs/rockchip-common.h
 
-if [ "$IS_ARCH" -eq 0 ]; then
-    make clean "$1"
-    make "${HOST_OPENSSL_FLAGS[@]}" -j$(nproc)
-else
     make NO_SDL=1 CONFIG_PYLIBFDT=n clean "$1"
     make NO_SDL=1 CONFIG_PYLIBFDT=n "${HOST_OPENSSL_FLAGS[@]}" -j$(nproc)
-fi
 
 cp u-boot-rockchip.bin ../..
 echo ""
@@ -119,11 +128,3 @@ echo "Build succeeded! Flash command:"
 echo "dd if=u-boot-rockchip.bin of=/dev/sdX seek=1 bs=32k conv=fsync"
 
 cd ../..
-echo "DISK usage"
-df -h arm64
-if [ $mem_size -gt 2 ]; then
-        sudo umount arm64
-        sleep 2
-fi              
-rm -rf arm64
-
