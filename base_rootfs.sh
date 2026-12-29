@@ -2,6 +2,8 @@
 set -eE
 set -x
 
+echo "ROOTFS START"
+
 kernel=$(uname -a|awk '{ print $2 }')
 
 if [ $kernel != "archlinux" ]; then
@@ -31,6 +33,7 @@ sudo cp linux-aarch64-*-aarch64.pkg.tar.xz  u-boot-menu-4.2.4.tar.gz env.tar.gz 
 sudo systemd-nspawn -D ./base_camp --resolv-conf=replace-host --as-pid2 /pacstrap.sh
 cp base_camp/Arch-linux.rootfs.tar.gz .
 cp base_camp/kernel_version .
+echo "ROOTFS END"
 if [ $mem_size -gt 13 ]; then
         sudo umount base_camp
         sleep 2
