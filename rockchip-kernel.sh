@@ -74,6 +74,7 @@ echo "---------------------------------------------------"
 # 3. 巨大なデバッグ情報を無効化してメモリ不足・容量圧迫を回避
 # 4. make olddefconfig で新パラメータを自動補完し、configファイルとして確定させる
 # =========================================================
+
 sed -i 's/make prepare/\/home\/builder\/make-dot-config.sh/' PKGBUILD
 sed -i 's/pkgbase=linux-aarch64/pkgbase=linux-aarch64-rockchip/' PKGBUILD
 sed -i 's/git apply --whitespace=nowarn ..\/patch-${pkgver}/# git  apply --whitespace=nowarn ..\/patch-${pkgver}\n echo "git  apply --whitespace=nowarn ..\/patch-${pkgver}"\n/' PKGBUILD
@@ -87,6 +88,7 @@ cp linux-aarch64.install linux-aarch64-rockchip-${CURRENT_VERSION}-rockchip.inst
 cp linux-aarch64-chromebook.install linux-aarch64-rockchip-${CURRENT_VERSION}-rockchip-chromebook.install
 
 sed -i 's|default_image="/boot/initramfs-linux.img"|default_image="/boot/initrd.img-${ALL_kver}"|' linux.preset
+
 updpkgsums
 
 # ソースの展開とチェックサム更新
@@ -102,7 +104,7 @@ MAKEFLAGS="-j$(nproc)" makepkg -s 2>&1|tee ~/arch-build-log.txt
 
 EOF
 # === 一般ユーザーでの実行ここまで ===
-rm /home/builder/kernel-org/core/linux-aarch64/linux-aarch64-rockchip-[0-9]*-rockchip-chromebook-[0-9]*-aarch64.pkg.tar*
+#rm /home/builder/kernel-org/core/linux-aarch64/linux-aarch64-rockchip-[0-9]*-rockchip-chromebook-[0-9]*-aarch64.pkg.tar*
 # 出来上がったパッケージをコンテナのルート「/」に配置
 cp /home/builder/kernel-org/core/linux-aarch64/linux-aarch64-rockchip-[0-9]*-rockchip-[0-9]*-aarch64.pkg.tar.* /
 cp /home/builder/kernel-org/core/linux-aarch64/linux-aarch64-rockchip-[0-9]*-rockchip-headers-[0-9]*-aarch64.pkg.tar.* /
