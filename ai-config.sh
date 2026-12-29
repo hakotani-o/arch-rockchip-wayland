@@ -65,7 +65,7 @@ sed -i '/^CONFIG_PHY_NXP_PTN3222=/d' config
 sed -i '/^CONFIG_MULTIPLEXER=/d' config
 sed -i '/^CONFIG_MUX_GPIO=/d' config
 sed -i '/^CONFIG_AHCI=/d' config
-#sed -i '/^CONFIG_AUDIT=/d' config
+### sed -i '/^CONFIG_AUDIT=/d' config
 
 
 sed -i '/_AC97_/d' config
