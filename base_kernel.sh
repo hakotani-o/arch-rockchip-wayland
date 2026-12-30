@@ -33,7 +33,7 @@ sudo pacstrap ./base_camp base sudo arch-install-scripts archlinux-keyring base-
 
 # ARCH-ORG
 # 設定ファイルとスクリプトをコンテナへコピー
-sudo cp ??.txt gpu-devfreq.patch hym8563.patch ./base_camp
+sudo cp ??.txt hym8563.patch ./base_camp
 sudo cp rockchip-kernel.sh my-add.txt make-dot-config.sh ai-config.sh ./base_camp
 # --as-pid2 を削除し、コンテナを起動
 sudo systemd-nspawn -D ./base_camp --resolv-conf=replace-host /rockchip-kernel.sh /my-add.txt /make-dot-config.sh
