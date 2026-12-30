@@ -65,7 +65,7 @@ sed -i '/^CONFIG_PHY_NXP_PTN3222=/d' config
 sed -i '/^CONFIG_MULTIPLEXER=/d' config
 sed -i '/^CONFIG_MUX_GPIO=/d' config
 sed -i '/^CONFIG_AHCI=/d' config
-
+sed -i '/^CONFIG_AUDIT=/d' config
 
 
 sed -i '/_AC97_/d' config
@@ -133,7 +133,7 @@ sed -i '/CONFIG_IRQ_TIME_ACCOUNTING=/d' config
 sed -i '/CONFIG_PARAVIRT=/d' config
 sed -i '/CONFIG_KVM=/d' config
 sed -i '/CONFIG_HIBERNATION=/d' config
-### TAMESI sed -i '/CONFIG_ACPI=/d' config
+### sed -i '/CONFIG_ACPI=/d' config
 
 # 3. Rockchip (RK3588) 以外の不要な他社SoCプラットフォームを一括オフ
 sed -i '/CONFIG_ARCH_SUNXI=/d' config
