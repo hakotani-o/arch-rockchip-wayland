@@ -1,14 +1,14 @@
 
 # Arch Linux ARM — Minimal GNOME Desktop for Orange Pi 5 / 5 Plus
 
-A lightweight, high-performance Arch Linux ARM disk image built with a **minimal GNOME desktop configuration**—including only the bare-minimum packages needed for a fast, responsive desktop environment.
+A lightweight, high-performance Arch Linux ARM disk image built with a **labwc desktop configuration**—including only the bare-minimum packages needed for a fast, responsive desktop environment.
 
 > *Designed, tuned, and packaged in collaboration with an AI assistant.*
 
 ## ✨ Key Features
-- **Minimal GNOME Desktop**: Stripped down to ~420 packages, eliminating bloat to achieve `labwc`-level lightness and responsiveness without sacrificing the GNOME Wayland experience.
-- **Custom Mainline Kernel (7.3 Series)**: Built with `CONFIG_ARM64_16K_PAGES=y` and `CONFIG_ARM64_VA_BITS_47=y` for optimized memory throughput and modern ARM64 performance.
-- **High Graphics Performance**: Achieves **~3660** on `glmark2-es2-wayland` out of the box (Mali-G610 / Panthor).
+- **labwc Desktop**: Stripped down to ~420 packages, eliminating bloat to achieve.
+- **Custom Mainline Kernel (7.4 Series)**: Built with `CONFIG_ARM64_16K_PAGES=y` and `CONFIG_ARM64_VA_BITS_47=y` for optimized memory throughput and modern ARM64 performance.
+- **High Graphics Performance**: Achieves **~3560** on `glmark2-es2-wayland` out of the box (Mali-G610 / Panthor).
 - **Interactive First-Boot Setup Wizard**: On initial boot, a graphical `zenity`-based setup script automatically launches to configure your **User Account**, **Timezone**, **System Locale (`LANG`)**, and **Keyboard Layout**.
 - **Automatic Partition Expansion**: Automatically expands the root filesystem on first boot to utilize the full capacity of your SD card or NVMe SSD.
 
@@ -23,7 +23,7 @@ A lightweight, high-performance Arch Linux ARM disk image built with a **minimal
 1. Flash the `.img` (or `.img.xz`) image to an SD card or NVMe SSD using `dd`, BalenaEtcher, or Raspberry Pi Imager.
 2. Insert the media and power on your Orange Pi 5 / 5 Plus.
 3. On first boot, the root partition will expand automatically, and the **Zenity Setup Wizard** will guide you through creating your user and localizing your system.
-4. Reboot or log in via GDM with your newly created account and enjoy!
+4. Reboot or log in via lightdm with your newly created account and enjoy!
 
 ## 🤝 Acknowledgments
 Special thanks to my AI partner for brainstorming, package trimming, kernel configuration tuning, and scripting the first-boot setup experience together.
@@ -61,8 +61,6 @@ Rockchipのハードウェア特性を最大限に活かすカスタムカーネ
 ### 3. 洗練された GNOME デスクトップ環境
 イメージを焼き付けて起動した瞬間から、実用的な次世代グラフィックス環境が利用可能です。
 
-* **とことん削り落としたシンプルなGNOME:** GNOMEって本当は軽いのです。
-
 ---
 
 ## 🛠 開発・ビルドの軌跡（謝辞にかえて）
@@ -92,17 +90,7 @@ Rockchipのハードウェア特性を最大限に活かすカスタムカーネ
 
 ---
 ### VP9 Hardware Decoding Support
-We have successfully enabled VP9 hardware decoding by applying the following rkvdec kernel patches from the [warpme/minimyth2](https://github.com/warpme/minimyth2) project:
-
-- `3559-media-rkvdec-fix-PM-runtime-teardown-ordering-in-remove.patch`
-- `3569-media-rkvdec-prime-VDPU383-deblock-warmup-rk3576.patch`
-- `3570-media-rkvdec-add-VP9-VDPU381-decoder-support.patch`
-- `3571-media-rkvdec-vp9-fix-altref-vscale-and-segmap-size-for-2K-decode.patch`
-- `3572-media-rkvdec-vdpu381-add-VP9-profile-2-10bit-support.patch`
-- `3573-media-rkvdec-vdpu381-vp9-use-the-real-buffer-stride.patch`
-- `3574-media-rkvdec-Add-support-for-the-VDPU346-variant.patch`
-
-**Special thanks to the original authors and the minimyth2 project for creating and publishing these essential patches!**
+We have successfully enabled VP9 hardware decoding by applying the following rkvdec kernel patches.
 
 ---
 
