@@ -15,7 +15,7 @@ A lightweight, high-performance Arch Linux ARM disk image built with a **labwc d
 ## 📦 System Specifications
 - **Base OS**: Arch Linux ARM (`aarch64`)
 - **Supported Boards**: Orange Pi 5 / Orange Pi 5 Plus (RK3588 / RK3588S)
-- **Kernel**: Linux 7.3 series (`16K_PAGES`, `VA_BITS_47`)
+- **Kernel**: Linux 7.4 series (`16K_PAGES`, `VA_BITS_47`)
 - **Desktop Environment**: Minimal GNOME (Wayland)
 - **Package Count**: ~420 packages
 
