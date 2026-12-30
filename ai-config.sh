@@ -1,7 +1,43 @@
 #!/bin/bash
 set -eE
 
+sed -i '/^CONFIG_DP83640_PHY=/d' config
+sed -i '/^CONFIG_PPS_CLIENT_LDISC=/d' config
+sed -i '/^CONFIG_PPS_CLIENT_GPIO=/d' config
+sed -i '/^CONFIG_I2C_NFORCE2=/d' config
+sed -i '/^CONFIG_I2C_ARB_GPIO_CHALLENGE=/d' config
+sed -i '/^CONFIG_I2C_MUX_GPIO=/d' config
+sed -i '/^CONFIG_I2C_MUX_GPMUX=/d' config
+sed -i '/^CONFIG_I2C_MUX_PCA9541=/d' config
+sed -i '/^CONFIG_I2C_MUX_PCA954x=/d' config
+sed -i '/^CONFIG_I2C_MUX_PINCTRL=/d' config
+sed -i '/^CONFIG_I2C_MUX_REG=/d' config
+sed -i '/^CONFIG_I2C_DEMUX_PINCTRL=/d' config
+sed -i '/^CONFIG_I2C_ALGOPCA=/d' config
 
+sed -i '/^CONFIG_I2C_GPIO=/d' config
+sed -i '/^CONFIG_I2C_PCA_PLATFORM=/d' config
+sed -i '/^CONFIG_I2C_SIMTEC=/d' config
+sed -i '/^CONFIG_I2C_DIOLAN_U2C=/d' config
+sed -i '/^CONFIG_I2C_TINY_USB=/d' config
+sed -i '/^CONFIG_I2C_STUB=/d' config
+sed -i '/^CONFIG_I2C_SLAVE_EEPROM=/d' config
+
+sed -i '/^CONFIG_PPS=/d' config
+sed -i '/^CONFIG_PPS_CLIENT_LDISC=/d' config
+sed -i '/^CONFIG_PPS_CLIENT_GPIO=/d' config
+sed -i '/^CONFIG_PTP_1588_CLOCK=/d' config
+sed -i '/^CONFIG_DP83640_PHY=/d' config
+sed -i '/^CONFIG_SPMI=/d' config
+sed -i '/^CONFIG_GPIO_PCA953X=/d' config
+sed -i '/^CONFIG_GPIO_PCA953X_IRQ=/d' config
+
+sed -i '/^CONFIG_SND_SEQUENCER=/d' config
+sed -i '/^CONFIG_SND_SEQ_DUMMY=/d' config
+sed -i '/^CONFIG_SND_SEQ_MIDI_EVENT=/d' config
+sed -i '/^CONFIG_SND_SEQ_MIDI=/d' config
+sed -i '/^CONFIG_SND_SEQ_DEVICE=/d' config
+sed -i '/^CONFIG_SND_RAWMIDI=/d' config
 
 #--------- add 2026-12-29 ----------------------------#
 
