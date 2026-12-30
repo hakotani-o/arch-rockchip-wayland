@@ -64,7 +64,7 @@ now=`date +%F`
 # Create an empty disk image
 img="./Arch-linux-aarch64-$1-$now.img"
 size="$(( $(gzip -l "${rootfs}" | awk 'NR==2 {print $2}')   / 1024 / 1024 ))"
-truncate -s "$(( size + 2048 ))M" "${img}"
+truncate -s "$(( size + 3072 ))M" "${img}"
 
 # Create loop device for disk image
 loop="$(losetup -f)"
