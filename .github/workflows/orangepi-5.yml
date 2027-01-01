@@ -58,6 +58,8 @@ jobs:
             ビルド日時: ${{ steps.date.outputs.now }}
             カーネル : ${{ steps.kernel.outputs.kernel_version }}
             ---
+            kernel config upgrade 12/28 + 12/31
+            ---
             Kernel 7.4.0 2026-12-30
             ---
           draft: false
